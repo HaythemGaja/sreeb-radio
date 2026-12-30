@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV banner 320x180 — Sreeb Radio frosted glass + drawn soundwave mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0A0E14" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#D4A64A" android:fillAlpha="0.12"
+        android:pathData="M250,0h70v70a70,70 0 0,1 -70,-70z"/>
+    <path android:fillColor="#2E6E8E" android:fillAlpha="0.18"
+        android:pathData="M0,120a60,60 0 0,0 60,60h-60z"/>
+    <!-- frosted panel -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.07"
+        android:pathData="M18,18h284a14,14 0 0,1 14,14v116a14,14 0 0,1 -14,14h-284a14,14 0 0,1 -14,-14v-116a14,14 0 0,1 14,-14z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.08"
+        android:pathData="M18,18h284a14,14 0 0,1 14,14v26h-312v-26a14,14 0 0,1 14,-14z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D4A64A" android:strokeWidth="2"
+        android:pathData="M18,18h284a14,14 0 0,1 14,14v116a14,14 0 0,1 -14,14h-284a14,14 0 0,1 -14,-14v-116a14,14 0 0,1 14,-14z"/>
+    <!-- logo badge -->
+    <path android:fillColor="#2A3648"
+        android:pathData="M44,48h64a12,12 0 0,1 12,12v60a12,12 0 0,1 -12,12h-64a12,12 0 0,1 -12,-12v-60a12,12 0 0,1 12,-12z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#EBCB85" android:strokeWidth="2"
+        android:pathData="M44,48h64a12,12 0 0,1 12,12v60a12,12 0 0,1 -12,12h-64a12,12 0 0,1 -12,-12v-60a12,12 0 0,1 12,-12z"/>
+    <path android:fillColor="#D4A64A" android:pathData="M50,82h6v16h-6z"/>
+    <path android:fillColor="#EBCB85" android:pathData="M61,74h6v32h-6z"/>
+    <path android:fillColor="#F4E3B2" android:pathData="M72,66h6v48h-6z"/>
+    <path android:fillColor="#EBCB85" android:pathData="M83,78h6v24h-6z"/>
+    <path android:fillColor="#FF5A5A" android:pathData="M104,58a4.5,4.5 0 1,1 0,9a4.5,4.5 0 1,1 0,-9z"/>
+    <!-- wordmark bars (drawn, no text in vector) -->
+    <path android:fillColor="#D4A64A" android:pathData="M148,58h44v5h-44z"/>
+    <path android:fillColor="#F4F7FB" android:pathData="M148,76h128v13h-128z"/>
+    <path android:fillColor="#C2D0DE" android:pathData="M148,98h96v9h-96z"/>
+    <path android:fillColor="#8494A7" android:pathData="M148,116h68v7h-68z"/>
+    <!-- soundwave strip -->
+    <path android:fillColor="#D4A64A" android:fillAlpha="0.85" android:pathData="M148,140h4v10h-4z"/>
+    <path android:fillColor="#EBCB85" android:fillAlpha="0.85" android:pathData="M158,136h4v18h-4z"/>
+    <path android:fillColor="#F4E3B2" android:fillAlpha="0.9" android:pathData="M168,132h4v26h-4z"/>
+    <path android:fillColor="#EBCB85" android:fillAlpha="0.85" android:pathData="M178,138h4v14h-4z"/>
+    <path android:fillColor="#D4A64A" android:fillAlpha="0.7" android:pathData="M188,134h4v22h-4z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.35" android:pathData="M198,141h4v8h-4z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.25" android:pathData="M208,138h4v14h-4z"/>
+</vector>

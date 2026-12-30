@@ -1,0 +1,41 @@
+You are auditing Sreeb Radio v1.5 (Android TV radio app, Kotlin/Compose/Media3, package com.mizan.sreebradio, source in this directory) and designing its from-scratch successor. Owner Haythem reported 2026-12-19 ~02:03 EST: v1.5 CRASHES on his Onn TV (armeabi-v7a 32-bit only). v1.5 was installed 01:55 EST, never emulator-proven, 49/49 unit tests passed, never launched by the builder. He ordered: ChatGPT review/audit/redesign + rebuild from scratch. A parallel clean rewrite is already underway by the main builder — your job is evidence and design input, not a competing full implementation.
+
+HARD RULES: Do NOT run Gradle or build (box disk nearly full). Do NOT add dependencies, permissions, API keys, accounts, or invented APIs. Free no-key sources only: Radio Browser API, Open-Meteo weather. One ExoPlayer ever. armeabi-v7a+arm64. TV D-pad only; 960x540 logical size must not clip. No RECORD_AUDIO (voice search via system recognizer intent; soundwave from decoded PCM tap inside the player). Never invent a program schedule — Radio Browser has no schedule field.
+
+TASK 1 — CRASH ROOT CAUSE (highest priority):
+Find every plausible launch/early-life crash in v1.5, ranked by likelihood, each with file:line evidence and the exact exception it would throw. v1.5 newly added vs v1.4: (1) background playback via Media3 MediaSessionService foreground service (PlaybackService.kt) — audit service declaration/type in AndroidManifest, startForeground timing/type on targetSdk 34, MediaSession/ExoPlayer ownership across Activity/Service, notification channel/icon validity; (2) fullscreen focus trap rework; (3) double-OK fullscreen toggle, hold-arrow gestures, Channel Up/Down zap; (4) weather (Open-Meteo fetch/parse); (5) bigger/slower PCM soundwave. Also audit older code for first-open crash paths: first-run setup, persisted-state parsing (corrupt/legacy prefs), Places, voice-search intent resolution on TV, artwork loading, ad-host logic. For each candidate: trigger condition (first launch? returning user with v1.4 data? specific key?), exception, and how the rewrite must structurally prevent that class. If a crash log excerpt (CRASH-V15.md) is present in this directory, ground the ranking in it; if absent, say so and rank from code only — do not invent a stack trace.
+
+TASK 2 — WHOLE-APP AUDIT (evidence before fix, user-hittable defects only, no padding):
+Lifecycle (Activity/Service/player ownership, config change, background/foreground, process death, singleTask), threading (main-thread IO/network, coroutine scopes/leaks, stale async results winning races, dead-stream double-advance), state (persisted favorites/recent/hidden/blocked/settings integrity, migration from v1.5 data), focus/navigation (every control D-pad reachable, visible gold focus, Back ladder, no traps, fullscreen/screensaver focus), playback correctness (one player, pause/resume, queue advance, ad mute/skip), error paths (network failure, empty results, malformed Radio Browser/Open-Meteo JSON). Report defects with file:line + user-visible effect. Do not refactor v1.5 in place beyond tiny, clearly-marked reference fixes if truly needed — the rewrite is the deliverable; your audit feeds it.
+
+TASK 3 — REDESIGN: CLEAN ARCHITECTURE FROM SCRATCH:
+Propose the successor's architecture concretely enough to build from: module/file layout (v1.5's 2,263-line MainActivity.kt is the anti-pattern to kill), state model (single source of truth, unidirectional flow), player/service ownership, navigation/focus model, persistence, networking, error handling, test strategy (what unit tests guard each v1.5 defect class). Keep it lean — one app module, no new dependencies beyond current set unless you justify each.
+
+DESIGN LOCKS (owner-settled, do not break):
+- Dark slate + gold, frosted glass everywhere (translucency, not backdrop blur, for Onn perf; real blur only on small artwork), image-4 family layout, custom-drawn icons only, own bootup screen + own app icon, country code tiles (no flag emoji).
+- Player model: one-line player bar on top of station tiles -> maximize = full-screen stage (artwork behind name/meta, LIVE, prominent animated soundwave/visual effects, controls Previous/Pause/Next/Favorite/Hide/Search + Block/Skip-ad/Minimize) -> 30s no-input screensaver while playing (full-screen artwork + real soundwave + clock/station + weather, any key exits without triggering it, music never stops; delay setting 15/30/60/120/off; blocked in setup/settings/search/voice/Places/paused).
+- Stations as TILES (logo/thumbnail, name, genre/city, LIVE/favorite/equalizer/Ads badges), filter change rebuilds tile queue, playing highlighted.
+- Left rail + category pills + prominent search + mic on top.
+- Soundwave follows ACTUAL decoded audio (PCM tap in player), bigger + slower/smoother motion, flat when paused/buffering/ad-muted.
+
+FEATURE PARITY (mandatory — every item must survive the rewrite; flag any you think should drop, with reason, but default is keep):
+- Categories: For You / Local (Bloomington) / News & Talk / Music / Arabic / Libya / Quran / Classical / Jazz / Sports / Kids.
+- Places browse: country -> city -> station, breadcrumb, Back one level, USA/Libya pinned, A-Z alphabet letter rail on country list/search, Bloomington/Tripoli curated city entries work, state/region-level data labeled honestly where city data absent.
+- Search: typed + voice (mic beside search, OK starts voice directly, Arabic+English recognition, fail-open to typed).
+- Favorites (hold-OK on any tile = favorite/unfavorite, heart+toast; also fullscreen Favorite), recent, hide (own visible path), Block station (hide + never queue/autoplay, unblock in Settings), unhide-all.
+- OK on playing tile = pause/resume toggle (never replay), visible pause state, deterministic D-pad reachability of every player control.
+- Double-OK = fullscreen toggle (no pause flicker); gestures: hold Left/Right = zap, hold Up = fullscreen, hold Down = minimize, double Back = background, hold Play/Pause = skip ad; Channel Up/Down zap (incl. from screensaver, staying in screensaver); gestures listed in Settings.
+- Background playback: foreground media service + media session/notification, audio continues on Home/other app, return resumes same station/UI state, remote media keys work, Settings toggle default ON.
+- Ad handling: Ads badge on ad-inserting hosts (zeno/surfernetwork/streamtheworld/triton/adswizz/iheart), mute-until-content pre-roll (cap ~35s, fail-open, stage shows "Ad — muted"), marked mid-roll mute, Skip ad (HLS seek -> alternate no-ad duplicate stream -> reconnect once), manual Ad button on stage for ad-host stations (learns station ad-heavy), prefer no-ad duplicate stream, Settings toggles mute-ads/prefer-no-ad default ON. Honest limit: unmarked mid-roll is not auto-detectable.
+- Fullscreen program panel: Now (ICY/metadata program/song + start time), Before (observed history with times), Next/schedule only from real data else "schedule not provided by station" + homepage where known.
+- Weather: Open-Meteo, no key, both °F/°C with unit toggle; compact in rail/screensaver, hourly + today/tomorrow in fullscreen.
+- Autoplay last station (setting), dead-stream auto-advance (single advance, no loop), first-run setup (defaults Bloomington/USA/Libya, reachable Next/Back), grouped Settings (place picker, autoplay, background playback, mute-ads, prefer-no-ad, screensaver delay, weather unit, voice language, unhide-all, unblock-all, setup re-run, gesture list) — clear labels, current value visible, D-pad order, no clipping.
+- Data carried from v1.5 install (same package + signing): favorites/recent/hidden/blocked/settings must migrate, not reset.
+
+OUTPUT: Write CODEX-REPORT-V2.md in this directory:
+1. Crash candidates ranked (file:line, exception, trigger, prevention in rewrite).
+2. Audit defects by area (file:line, user-visible effect, severity).
+3. Redesign: architecture, file layout, state/player/focus/persistence models, test strategy.
+4. Parity checklist mapping each feature above to where it lives in the new design.
+5. Anything you could not verify from source alone, stated plainly.
+Do not claim anything you did not verify in code. No cosmetic churn, no padding.

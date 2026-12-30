@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sreeb Radio own mark: drawn gold soundwave in a frosted-glass ring, live dot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- frosted glass plaque -->
+    <path android:fillColor="#2A3648"
+        android:pathData="M24,18h60a12,12 0 0,1 12,12v48a12,12 0 0,1 -12,12h-60a12,12 0 0,1 -12,-12v-48a12,12 0 0,1 12,-12z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.10"
+        android:pathData="M24,18h60a12,12 0 0,1 12,12v14h-84v-14a12,12 0 0,1 12,-12z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D4A64A" android:strokeWidth="2.2"
+        android:pathData="M24,18h60a12,12 0 0,1 12,12v48a12,12 0 0,1 -12,12h-60a12,12 0 0,1 -12,-12v-48a12,12 0 0,1 12,-12z"/>
+    <!-- broadcast arcs -->
+    <path android:fillColor="#00000000" android:strokeColor="#EBCB85" android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M74,34a22,22 0 0,1 0,26"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D4A64A" android:strokeAlpha="0.65" android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M82,28a30,30 0 0,1 0,38"/>
+    <!-- soundwave bars -->
+    <path android:fillColor="#D4A64A" android:pathData="M30,47h5v14h-5z"/>
+    <path android:fillColor="#EBCB85" android:pathData="M40,40h5v28h-5z"/>
+    <path android:fillColor="#F4E3B2" android:pathData="M50,33h5v42h-5z"/>
+    <path android:fillColor="#EBCB85" android:pathData="M60,43h5v22h-5z"/>
+    <!-- live dot -->
+    <path android:fillColor="#FF5A5A" android:pathData="M84,24a4,4 0 1,1 0,8a4,4 0 1,1 0,-8z"/>
+    <!-- base rule -->
+    <path android:fillColor="#D4A64A" android:fillAlpha="0.8" android:pathData="M30,80h34v3h-34z"/>
+</vector>
